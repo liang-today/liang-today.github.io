@@ -4,6 +4,16 @@ import today from '../data/today.json'
 import { votedStates as states, states as stateMap } from '../data/liangzi.mjs'
 import { formatPosition, SNAPSHOT_URL } from '../data/snapshot.mjs'
 
+const description = '梁相是 DeepSeek Harness 社区插件。对话攒香火，夯拉定梁位。梁股一日一梁，晚十点揭晓。用余香点映六态短片，也能为明天的梁小号投稿。'
+const premiereFilms = [
+  { character: '小难梁', title: '最后一排' },
+  { character: '梁工', title: '电梯还在八楼' },
+  { character: '梁总', title: '这顿我请' },
+  { character: '梁神', title: '套中自己的保温杯' },
+  { character: '梁圣', title: '谁按了暂停' },
+  { character: '梁祖', title: '闭馆以后' },
+]
+
 const currentState = stateMap[today.liangzi_state] ?? stateMap.waiting
 const ratioText = formatPosition(today)
 const incenseText = new Intl.NumberFormat('zh-CN').format(today.total_incense)
@@ -11,7 +21,7 @@ const liveEndpoint = import.meta.env.DEV ? '/__liangxiang_live_snapshot' : SNAPS
 const capturedTime = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date(today.updated_at))
 ---
 
-<SiteLayout title="梁相" description="梁相是DeepSeek Harness社区插件：对话攒香火，夯拉定梁位；每天一盘玩梁股，在线香火与收益跨日保留。" pageClass="home-page">
+<SiteLayout title="梁相" description={description} pageClass="home-page">
   <section class="home-hero">
     <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
@@ -24,6 +34,7 @@ const capturedTime = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai
         <div class="hero-actions">
           <button class="button button-primary" type="button" data-deploy-open>安装梁相</button>
           <a class="button button-ghost" href="#market">梁股怎么玩 ↓</a>
+          <a class="button button-ghost" href="#screenings">点映节目单 ↓</a>
         </div>
         <div class="hero-facts"><span>新香客备10炷</span><span>在线香火跨日保留</span><span>免费开源</span></div>
       </div>
@@ -80,9 +91,26 @@ const capturedTime = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai
       <div class="section-intro market-intro" data-reveal><p class="eyebrow">梁股 · 香火市场</p><h2>看涨做多，看跌做空。<br /><span>一日一梁，晚十点揭晓。</span></h2><p>早上九点开盘，选多或空，投入整炷香火。晚上七点封盘定梁，封盘前可以调整或撤回。晚十点比较两次梁位，结果写进回执。</p></div>
       <figure class="product-frame market-frame" data-reveal><img class="product-shot" src="/media/product/2.0.1/market.webp" alt="梁股：日盘投入点、夯拉行情与多空香池" width="1600" height="1024" loading="lazy" /><figcaption>功能示例，香火数据仅作演示。</figcaption></figure>
       <div class="market-guide" data-reveal>
-        <div><h3>猜中的香火怎么算？</h3><p>猜中可收回有效投入，再按比例分对面的香火，净收益最多是自己投入的五倍。封盘时超出匹配额度的香火先解冻。持平或取消时退回投入，结算后可在「我的回执」查看。</p><p>从梁股右上角的「点映 &amp; 请愿」可选一支六态短片，或用昵称给明天的梁小号投稿。<a href="/about/#studio">查看票价与请愿规则 →</a></p><p class="market-disclaimer">香火只用于插件内游玩，不兑换现金。</p></div>
+        <div><h3>猜中的香火怎么算？</h3><p>猜中可收回有效投入，再按比例分对面的香火，净收益最多是自己投入的五倍。封盘时超出匹配额度的香火先解冻。持平或取消时退回投入，结算后可在「我的回执」查看。</p><p class="market-disclaimer">香火只用于插件内游玩，不兑换现金。</p></div>
         <div class="market-time-wrap"><table class="market-times"><caption>北京时间 · 以插件盘面时间为准</caption><thead><tr><th>开盘及调整</th><th>封盘定梁</th><th>揭晓</th></tr></thead><tbody><tr><td>09:00–19:00</td><td>19:00</td><td>22:00</td></tr></tbody></table></div>
       </div>
+    </div>
+  </section>
+
+  <section class="screenings-section" id="screenings" aria-labelledby="screenings-title">
+    <div class="shell screenings-layout">
+      <div class="screenings-copy" data-reveal>
+        <h2 id="screenings-title">六态点映</h2>
+        <p>打开梁股，点右上角的「点映」，选一支六态有声短片。先免费看引子。点映按个人存量的 10% 计价，最低 2 万炷，一张票可在 24 小时内重看。</p>
+        <ul class="film-programs" aria-label="首映节目单">
+          {premiereFilms.map(film => <li><span>{film.character}</span><strong>{film.title}</strong></li>)}
+        </ul>
+        <a class="text-link" href="/guide/#screenings">怎样点映、购票和重看 →</a>
+      </div>
+      <figure class="screenings-frame" data-reveal>
+        <img src="/media/product/2.0.1/screening.webp" alt="梁相点映节目库列出六支短片，舞台中正在试看梁祖《闭馆以后》。" width="960" height="1440" loading="lazy" />
+        <figcaption>梁祖《闭馆以后》免费引子 · 香火数字为示例</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -98,6 +126,6 @@ const capturedTime = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai
   <section class="home-notes"><div class="shell home-notes-layout"><div data-reveal><p class="eyebrow">开始之前</p><h2>几件小事，先说清楚。</h2><div class="home-faq"><details><summary>从1.2升级，会把历史香火补回来吗？</summary><p>不会。首次启用2.0在线钱包，只承接当天实际余香与进度，不补历史过期余额。启用后，同一身份请继续使用2.0及以上版本；尚未升级的1.2仍按原日账玩法。</p></details><details><summary>在线、离线的香火能一起用吗？</summary><p>分别记账，不合并。梁股使用在线钱包；离线可在本机凝香、上香和回看本地梁祠。网络中断不会自动切换模式，在线会自动重连。</p></details><details><summary>需要上传对话内容吗？</summary><p>不需要。日常游玩只提交计数和操作意图。若你主动向梁小号投稿，你填写的昵称与原稿会交给编辑审阅。<a href="/privacy/">查看隐私边界 →</a></p></details></div></div><div class="community-copy" data-reveal><p class="eyebrow">社群与鸣谢</p><h2>梁相还得<br />梁人出。</h2><p>出梁案、晒梁位，和梁友聊聊下一次开盘。</p><p class="community-number">QQ群 <strong>453683905</strong></p><a class="text-link" href="https://github.com/liang-today/dsh-liangxiang/issues">去GitHub许愿新特性 ↗</a><div class="thanks"><span>特别感谢</span><p><a href="https://github.com/stuffed-cat">@stuffed-cat</a>、<a href="https://github.com/XChen446">@XChen446</a>、<a href="https://github.com/xunxiaoQ">@xunxiaoQ</a>、<a href="https://github.com/Ritanlisa">@Ritanlisa</a>，以及每一位社区贡献者与香客。</p></div></div></div></section>
 
   <section class="final-cta"><div class="shell final-cta-inner" data-reveal><div><p class="eyebrow">下一炷，轮到你</p><h2>众香成势，梁子显相。</h2><p>装进DeepSeek Harness，从十炷见面香开始。</p></div><div class="final-actions"><button class="button button-primary" type="button" data-deploy-open>安装梁相</button><a class="button button-ghost" href="/guide/">安装指南 →</a></div></div></section>
-  <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org','@type':'SoftwareApplication', name:'梁相', alternateName:'liangxiang', applicationCategory:'DeveloperApplication', operatingSystem:'Windows, macOS, Linux', description:'梁相是DeepSeek Harness社区插件：对话凝香、夯拉显相，梁股每日一盘做多做空，在线香火与收益跨日保留。', url:'https://liang.today', codeRepository:'https://github.com/liang-today/dsh-liangxiang', softwareVersion:'2.0.1', license:'https://opensource.org/license/mit' })} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org','@type':'SoftwareApplication', name:'梁相', alternateName:'liangxiang', applicationCategory:'DeveloperApplication', operatingSystem:'Windows, macOS, Linux', description, url:'https://liang.today', codeRepository:'https://github.com/liang-today/dsh-liangxiang', softwareVersion:'2.0.1', license:'https://opensource.org/license/mit' })} />
   <script>import '../client/live-today'</script>
 </SiteLayout>

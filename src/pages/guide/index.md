@@ -9,6 +9,8 @@ sections:
     label: Desktop 安装
   - href: '#cli'
     label: Cmd / Web 安装
+  - href: '#screenings'
+    label: 点映与重看
   - href: '#upgrade'
     label: 升级与卸载
   - href: '#proxy'
@@ -61,6 +63,15 @@ npx --yes @deepseek-ai/dsh web
 安装和启动必须使用同一个 profile；自定义 profile 请把 `web` 换成实际名称。不要运行 `npm i dsh-liangxiang`，它不会把插件加入 DSH profile。
 
 已经使用社区 `dshmarket` 的 Cmd / Web 用户，也可以在 **设置 → 插件市场** 搜索完整包名 `dsh-liangxiang`。新版 DSH 自带插件管理，不必为了安装梁相再装一个市场插件。
+
+<h2 id="screenings">怎样点映一支短片？</h2>
+
+1. 打开 **今日梁相 → 梁股**，点右上角的 **点映** 入口，进入 **节目点映**。
+2. 点上方的节目卡，舞台就会换到这支短片。点 **看引子** 可免费试看，切换节目也不扣香。
+3. 想看完整短片时，先看 **确认点这场** 按钮上的票价，再点它购票。票价取 **个人存量的 10%** 与 **2 万炷** 中较高的一项，向上取整。存量包括可用和冻结香火，购票只从可用香火中扣。
+4. 回到 **我的票根**，选择这场，再点 **凭票重看**。出票后的 **24 小时** 内可反复观看同一版本，到期后可自行决定是否重新购票。
+
+[查看六态片单](/#screenings)。旁边的 **请愿上梁小号** 可以为明天的广播投稿，原稿入选并实际播出时才扣香。[查看请愿规则](/about/#studio)。
 
 <h2 id="upgrade">升级与卸载</h2>
 <span id="uninstall"></span>

@@ -80,12 +80,25 @@ for (const [relative, marker] of versionMarkers) {
 }
 
 const home = await readFile(join(root, 'index.html'), 'utf8')
-const productImages = ['main.webp', 'market.webp', 'liangci.webp']
+const productImages = ['main.webp', 'market.webp', 'liangci.webp', 'screening.webp']
 for (const image of productImages) {
   const path = `/media/product/${releaseVersion}/${image}`
   if (!home.includes(path) || !(await existsAsPage(resolve(root, `.${path}`)))) {
     throw new Error(`Product screenshot missing: ${path}`)
   }
+}
+// Check the whole public path, from a visible homepage link to buying or replaying a film.
+const screenings = home.match(/<section\b[^>]*\bid="screenings"[^>]*>([\s\S]*?)<\/section>/)
+if (!screenings || !home.slice(0, screenings.index).includes('href="#screenings"')) {
+  throw new Error('The home page needs a discoverable link to its screenings section')
+}
+for (const marker of ['screening.webp', '最后一排', '闭馆以后', 'href="/guide/#screenings"']) {
+  if (!screenings[1].includes(marker)) throw new Error(`Screenings section is missing ${marker}`)
+}
+const guide = await readFile(join(root, 'guide', 'index.html'), 'utf8')
+const screeningGuide = guide.match(/<h2 id="screenings">([\s\S]*?)(?=<h2|<\/article>)/)?.[1]
+for (const marker of ['看引子', '确认点这场', '10%', '2 万炷', '可用和冻结', '我的票根', '凭票重看', '24 小时', '请愿上梁小号']) {
+  if (!screeningGuide?.includes(marker)) throw new Error(`Screenings guide is missing ${marker}`)
 }
 if (/<video\b[^>]*\bautoplay\b/i.test(home)) throw new Error('Homepage must not autoplay historical UI videos')
 if (!home.includes('功能示例，香火数据仅作演示。')) throw new Error('Product screenshot disclosure missing')

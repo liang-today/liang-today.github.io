@@ -1,0 +1,135 @@
+---
+import '../../styles/contest.css'
+
+const title = '梁相 2.0 生态宣传大赛'
+const description = '来看看梁相 2.0 生态宣传大赛的奖品、计分办法与参赛规则。活动正在征求意见，欢迎在梁相官方 QQ 群交流。'
+const poster = '/contest-media/contest-poster.webp'
+const posterAlt = '梁工掌镜，大肥鱼举起场记板，两人在片场准备开拍'
+const group = { number: '453683905', url: 'https://qm.qq.com/q/mLh85iM7cY' }
+const prizes = [
+  {
+    award: '一等奖', quantity: '2 名', gift: '腹灵 MK870 键盘',
+    brief: '单件作品满 1 万加权播放后，按播放排名。',
+    rule: '单件作品达到 10,000 加权播放后，按加权播放从高到低取前两位不同作者，各得一把键盘。同一作者多件作品只取成绩最高的一件；同分按该作品有效报名的先后顺序。',
+  },
+  {
+    award: '创作奖', quantity: '5 份', gift: '限定梁相冰箱贴',
+    brief: '原创表达经主办人确认，按申请先后发放。',
+    rule: '在赛期内申请。主办人复核实机讲解、原创剧情或二次演绎等创作资格，合格者按首次完整申请时间取前 5 位，每人一份。创作奖没有播放门槛。',
+  },
+  {
+    award: '纪念品', quantity: '50 份', gift: '六态贴纸',
+    brief: '单件作品千播放或五十赞，先达标先得。',
+    rule: '单件作品达到 1,000 加权播放或累计 50 个原帖点赞，按最早可核验的达标时间取前 50 位作者，每人一份。若没有更早的凭证，以首次有效达标申报时间为准。',
+  },
+]
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10263f" />
+    <title>{title} · 征求意见</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL('/contest/', Astro.site)} />
+    <link rel="icon" href="/artwork/zu.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="梁相" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL('/contest/', Astro.site)} />
+    <meta property="og:image" content={new URL(poster, Astro.site)} />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content={posterAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href="/" aria-label="返回梁相官网首页"><span aria-hidden="true">相</span><b>梁相</b><small>DSH社区插件</small></a>
+        <nav aria-label="活动导航"><a href="#prizes">奖项设置</a><a href="#rules">参赛指南</a><a href="#feedback">群内反馈 ↗</a></nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="event-name">{title}</p>
+            <h1 id="hero-title">这一回，<br /><em>让梁相出圈！</em></h1>
+            <p class="lede">14 天，把你眼里的梁相拍给更多人看。<br />实机体验、玩法分享、动画整活，都能上场。</p>
+            <div class="actions"><a class="primary" href="#rules">查看参赛指南 ↓</a><a class="secondary" href="#feedback">去群里聊聊 ↗</a></div>
+            <p class="stage"><strong>征求意见中</strong><span>报名尚未开放，正式赛期待公布。</span></p>
+          </div>
+          <img class="poster" src={poster} width="1536" height="1024" alt={posterAlt} fetchpriority="high" />
+        </div>
+      </section>
+
+      <section class="prizes" id="prizes" aria-labelledby="prizes-title">
+        <div class="wrap"><h2 id="prizes-title">本届奖项</h2><div class="prize-grid">
+          {prizes.map((prize, i) => (
+            <article>
+              <span class:list={['gift-icon', 'gift-' + i]} aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  {i === 0 && <><rect x="3" y="8" width="26" height="16" rx="3"/><path d="M8 13h1m4 0h1m4 0h1m4 0h1M8 17h1m4 0h1m4 0h1m4 0h1M12 20h9"/></>}
+                  {i === 1 && <path d="m16 3 3.6 7.9 8.4 2.6-6.4 6.2.2 8.5-7.1-4.9-8.3 2.5 2.5-8.3L3 11l8.8-.2z"/>}
+                  {i === 2 && <><path d="M6 5h20v13l-8 9H6z"/><path d="M18 27v-9h8M11 11h9m-9 4h5"/></>}
+                </svg>
+              </span>
+              <div><div class="award"><b>{prize.award}</b><span>{prize.quantity}</span></div><h3>{prize.gift}</h3><p>{prize.brief}</p></div>
+            </article>
+          ))}
+        </div></div>
+      </section>
+
+      <section class="wrap guide" id="rules" aria-labelledby="rules-title">
+        <div class="section-heading"><h2 id="rules-title">参赛指南</h2><p>以下为征求意见稿。拟定赛期 14 天，按北京时间统一截榜。</p></div>
+        <div class="guide-grid">
+          <article><h3>怎么报名</h3>
+            <p>正式开赛后，在 <strong>B站、抖音、快手或小红书视频笔记</strong>发布赛期内首次公开的原创作品，在活动页填写昵称、作品名和至少一个公开原帖的完整网址。封面可选上传，无需 GitHub 账号或另传视频。</p>
+            <p>同一作品发到多个平台，用同一个报名编号补链接。各站原帖均须在赛期内发布，每个平台只计一条。换封面、轻微重剪或横竖屏版本合并登记；内容实质不同的作品可分别投稿、分别展映。</p>
+            <p>请保存报名编号和私密回执码，用于补链接、自报成绩和获奖后领奖。</p>
+          </article>
+          <article><h3>怎么算成绩</h3>
+            <p class="formula"><b>加权播放</b> = B站播放 ＋<br />（抖音 ＋ 快手 ＋ 小红书视频播放）× 0.5</p>
+            <p>同一支视频在 B站有 6,000 播放、抖音有 8,000、快手有 4,000，合计 <strong>12,000 加权播放</strong>。</p>
+            <p>只填单条原帖可核对的播放或观看次数。看不到播放数可留空，曝光、图文阅读和账号总量不计。四站原帖的点赞直接相加，只用于纪念品门槛。</p>
+          </article>
+          <article><h3>奖品怎么拿</h3>
+            <dl class="award-list">{prizes.map(prize => <><dt>{prize.award} · {prize.gift}（{prize.quantity}）</dt><dd>{prize.rule}</dd></>)}</dl>
+            <p>每位作者每个奖项最多领一份。无效、重复或归属有争议的候选经核对后顺位递补。</p>
+          </article>
+          <article><h3>截榜后做什么</h3>
+            <ol>
+              <li><strong>存好凭证。</strong>截榜时保存能同时看清作品、各站数字和时间的截图或录屏。纪念品可在赛中先登记达标。</li>
+              <li><strong>24 小时内自报。</strong>在活动页逐平台填写截榜时的播放、点赞和凭证备注。只申请创作奖无需填流量。</li>
+              <li><strong>候选复核。</strong>主办人核对候选及必要的递补者，剔除买量、重复或凭证不足的数据。需要确认归属时，作者可在原帖补报名编号；被冒登可据此联系主办人更正。</li>
+              <li><strong>看公示、领奖。</strong>获奖及递补结果会在活动页和梁相官方 QQ 群公示。获奖者届时点自己的作品，用私密回执码登记收货信息，寄出前可修改。</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <div class="wrap coming">
+        <section id="gallery" aria-labelledby="gallery-title"><h2 id="gallery-title">社区作品展映</h2><p>报名开放后，这里将展示参赛作品，点击即可到发布平台看原帖。</p></section>
+        <section id="results" aria-labelledby="results-title"><h2 id="results-title">获奖名单</h2><p>赛后复核完成后在这里公示。递补名单和领奖通知也会发到群公告。</p></section>
+      </div>
+
+      <section class="feedback" id="feedback" aria-labelledby="feedback-title">
+        <div class="wrap feedback-grid">
+          <div><h2 id="feedback-title">来群里聊聊赛规</h2>
+            <p>奖品、计分办法、报名流程，哪一条想改？<br />欢迎到梁相官方 QQ 群提意见。</p>
+            <p class="group-number">QQ群 <strong>{group.number}</strong></p>
+            <a class="primary" href={group.url} target="_blank" rel="noopener noreferrer">打开 QQ 加群 ↗</a>
+          </div>
+          <img class="qr" src="/contest-media/contest-qq-group.png" width="700" height="700" loading="lazy" alt={`梁相官方 QQ 群二维码，群号 ${group.number}`} />
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap footer-inner"><span>梁相 · 社区创作活动</span><a href="/">返回梁相官网 ↗</a></div></footer>
+  </body>
+</html>
